@@ -50,6 +50,13 @@
     <style>
         .grid-table {
             display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto repeat(11, auto);
+            gap: 1px;
+            background-color: #e5e7eb;
+        }
+        .grid-table-inner {
+            display: grid;
             grid-template-columns: repeat(3, 1fr);
             grid-template-rows: auto repeat(8, auto);
             gap: 1px;
@@ -404,20 +411,23 @@
             const [currentCell, setCurrentCell] = useState("");
             const [showModal, setShowModal] = useState(false);
 
-            // İç Hat ve Gaz Kaçak Odası için özel tablo
-            const columns = line === "İç" && operation === "Gaz Kaçak Odası" 
-                ? ["", "SJ", "SK"]
-                : line === "Dış" && operation === "Gaz Kaçak Odası" 
+            // Koşullu tablo tanımlamaları
+            const columns = line === "Dış" && operation === "Gaz Kaçak Odası" 
                 ? ["", "UA3+", "UL2", "U24A"]
+                : line === "İç" && operation === "Gaz Kaçak Odası" 
+                ? ["", "SJ", "SK"]
                 : ["", "SJ", "SK"];
-            const rows = line === "İç" && operation === "Gaz Kaçak Odası" 
-                ? ["", "GİRİŞ REKOR KAÇAĞI", "ÇIKIŞ REKOR KAÇAĞI", "C BORU KAÇAĞI", "U BORU KAÇAĞI", "KONNEKTÖR BORU KAÇAĞI", "EVA FİNLER ARASI KAÇAK", "KAPLİN KAÇAĞI"]
-                : line === "Dış" && operation === "Gaz Kaçak Odası" 
+            const rows = line === "Dış" && operation === "Gaz Kaçak Odası" 
                 ? ["", "C BORU KAÇAĞI", "KONNEKTÖR BORU KAÇAĞI", "PİNCHOFF KAÇAĞI", "ADAPTÖR KAÇAĞI", "SERVİS VANASI KAÇAĞI", 
                    "KOMPREÖR GİRİŞ BORUSU KAYNAĞI KAÇAĞI", "AKÜMÜLATÖR GİRİŞ BORUSU KAÇAĞI", "KONDANSER FİNLER ARASI KAÇAK", 
                    "GİRİŞ BORUSU KAÇAĞI", "ÇIKIŞ BORUSU KAÇAĞI"]
+                : line === "İç" && operation === "Gaz Kaçak Odası" 
+                ? ["", "GİRİŞ REKOR KAÇAĞI", "ÇIKIŞ REKOR KAÇAĞI", "C BORU KAÇAĞI", "U BORU KAÇAĞI", "KONNEKTÖR BORU KAÇAĞI", 
+                   "EVA FİNLER ARASI KAÇAK", "KAPLİN KAÇAĞI"]
                 : ["", "Giriş Rekor Kaçağı", "Çıkış Rekor Kaçağı", "C Boru Kaçağı", "Konnektör Boru Kaçağı", 
                    "Eva Finler Arası Kaçak", "Kaplin Kaçağı"];
+
+            const gridClass = line === "Dış" && operation === "Gaz Kaçak Odası" ? "grid-table" : "grid-table-inner";
 
             const handleCellClick = (row, col) => {
                 if (row !== "" && col !== "") { // Başlık hücreleri hariç
@@ -473,7 +483,7 @@
                     <div className="space-y-4">
                         <div className="p-4 bg-gray-100 rounded-lg">
                             <h3 className="text-lg font-bold mb-2">Hücre Seçimi</h3>
-                            <div className="grid-table">
+                            <div className={gridClass}>
                                 {rows.map((row, rowIndex) => (
                                     columns.map((col, colIndex) => (
                                         <div
