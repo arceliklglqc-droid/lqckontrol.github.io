@@ -51,7 +51,7 @@
         .grid-table {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            grid-template-rows: auto repeat(11, auto);
+            grid-template-rows: auto repeat(23, auto);
             gap: 1px;
             background-color: #e5e7eb;
         }
@@ -416,6 +416,8 @@
                 ? ["", "UA3+", "UL2", "U24A"]
                 : line === "İç" && operation === "Gaz Kaçak Odası" 
                 ? ["", "SJ", "SK"]
+                : line === "İç" && operation === "Görsel Kontrol" 
+                ? ["", "", "SJ", "SK"]
                 : ["", "SJ", "SK"];
             const rows = line === "Dış" && operation === "Gaz Kaçak Odası" 
                 ? ["", "C BORU KAÇAĞI", "KONNEKTÖR BORU KAÇAĞI", "PİNCHOFF KAÇAĞI", "ADAPTÖR KAÇAĞI", "SERVİS VANASI KAÇAĞI", 
@@ -424,10 +426,18 @@
                 : line === "İç" && operation === "Gaz Kaçak Odası" 
                 ? ["", "GİRİŞ REKOR KAÇAĞI", "ÇIKIŞ REKOR KAÇAĞI", "C BORU KAÇAĞI", "U BORU KAÇAĞI", "KONNEKTÖR BORU KAÇAĞI", 
                    "EVA FİNLER ARASI KAÇAK", "KAPLİN KAÇAĞI"]
+                : line === "İç" && operation === "Görsel Kontrol" 
+                ? ["", "HAVA ÇIKIŞ VİDASI YOK", "EVA YAN KAPAK VİDASI YOK", "TOPRAKLAMA VİDASI YOK", "KAPAK VİDASI YOK - KAPAK KIRIK", 
+                   "KİT GRUBU VİDASI EKSİK", "EVA FİN EZİK", "İZOLASYON EKSİK", "U BORU EZİK", "C BORU KAÇAĞI", "REKOR KAÇAĞI", 
+                   "PİNCH OFF KAÇAĞI", "KABLOLAR TOPLANMAMIŞ", "KAPAK OTURMAMIŞ", "TOPRAKLAMA KABLO YÖNÜ HATALI", "EVA YAN KAPAK OTURMAMIŞ", 
+                   "KABLO KİT VE H.Ç.K ARASINA SIKIŞMIŞ", "KABLO KİT VE H.Ç.K ARASINA SIKIŞMIŞ", "SU TAHLİYE HORTUMU YOK", "HÇK YATAY KANAT ÇIKIK", 
+                   "DİSPLAY TIRNAĞI OTURMAMIŞ", "BORU TUTUCU EKSİK", "İONİZER KAPAĞI EKSİK"]
                 : ["", "Giriş Rekor Kaçağı", "Çıkış Rekor Kaçağı", "C Boru Kaçağı", "Konnektör Boru Kaçağı", 
                    "Eva Finler Arası Kaçak", "Kaplin Kaçağı"];
 
-            const gridClass = line === "Dış" && operation === "Gaz Kaçak Odası" ? "grid-table" : "grid-table-inner";
+            const gridClass = line === "Dış" && operation === "Gaz Kaçak Odası" ? "grid-table" 
+                : line === "İç" && operation === "Görsel Kontrol" ? "grid-table" 
+                : "grid-table-inner";
 
             const handleCellClick = (row, col) => {
                 if (row !== "" && col !== "") { // Başlık hücreleri hariç
